@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Subnet Gauntlet logo">
+  <!-- Subnet Gauntlet mark: a subnet hexagon, and inside it the kappa
+       cliff — attacker take flat, then dropping off the edge once the
+       mechanism defence bites. Original artwork, MIT licensed with
+       the project. Regenerate the PNG with assets/make_logo.py. -->
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="#0B1220"/>
+  <rect x="8" y="8" width="496" height="496" rx="104" fill="none"
+        stroke="#1E3A4C" stroke-width="4"/>
+  <!-- subnet hexagon -->
+  <polygon points="256,96 395,176 395,336 256,416 117,336 117,176"
+           fill="#0F1D33" stroke="#2DD4BF" stroke-width="18"
+           stroke-linejoin="round"/>
+  <!-- validator/miner nodes on the hexagon -->
+  <circle cx="256" cy="96" r="17" fill="#2DD4BF"/>
+  <circle cx="395" cy="336" r="17" fill="#2DD4BF"/>
+  <circle cx="117" cy="336" r="17" fill="#2DD4BF"/>
+  <!-- the kappa cliff -->
+  <polyline points="168,196 256,196 256,316 344,316" fill="none"
+            stroke="#F5B544" stroke-width="24" stroke-linecap="round"
+            stroke-linejoin="round"/>
+  <circle cx="168" cy="196" r="19" fill="#F8FAFC"/>
+  <circle cx="344" cy="316" r="19" fill="#F5B544"/>
+</svg>
