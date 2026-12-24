@@ -1,0 +1,34 @@
+{
+  "description": "Control group: honest miners, a few lazy ones, all validators honest. Any mechanism that 'fixes' attacks by also hurting this scenario is a bad mechanism.",
+  "epochs": 12,
+  "miner_groups": [
+    {
+      "behaviour": "honest",
+      "count": 14,
+      "quality": [
+        0.72,
+        0.96
+      ]
+    },
+    {
+      "behaviour": "lazy",
+      "count": 4,
+      "quality": [
+        0.3,
+        0.5
+      ]
+    }
+  ],
+  "name": "honest-baseline",
+  "seed": 42,
+  "validators": [
+    {
+      "count": 8,
+      "stake": [
+        800,
+        4000
+      ],
+      "strategy": "honest"
+    }
+  ]
+}

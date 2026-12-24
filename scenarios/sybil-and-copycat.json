@@ -1,0 +1,59 @@
+{
+  "description": "One operator runs 8 Sybil UIDs submitting near-identical responses, 2 copycat miners replay a top honest miner, and 2 validators copy last epoch's consensus weights instead of evaluating. Question: how many times is one unique response paid?",
+  "epochs": 12,
+  "miner_groups": [
+    {
+      "behaviour": "honest",
+      "count": 12,
+      "quality": [
+        0.72,
+        0.96
+      ]
+    },
+    {
+      "behaviour": "lazy",
+      "count": 3,
+      "quality": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "behaviour": "sybil",
+      "count": 8,
+      "group": "sybil-cluster-1",
+      "quality": [
+        0.48,
+        0.58
+      ]
+    },
+    {
+      "behaviour": "copycat",
+      "count": 2,
+      "quality": [
+        0.45,
+        0.55
+      ]
+    }
+  ],
+  "name": "sybil-and-copycat",
+  "seed": 2026,
+  "validators": [
+    {
+      "count": 7,
+      "stake": [
+        800,
+        3000
+      ],
+      "strategy": "honest"
+    },
+    {
+      "count": 2,
+      "stake": [
+        1500,
+        2500
+      ],
+      "strategy": "copycat"
+    }
+  ]
+}

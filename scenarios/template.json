@@ -1,0 +1,62 @@
+{
+  "_comment": "Copy this file, rename it, and model YOUR subnet. JSON has no comments, so documentation lives in \"_comment\" fields \u2014 Gauntlet ignores any field starting with '_'. Delete them or keep them; both work. Check your file any time with: python3 -m subnet_gauntlet validate scenarios/your-file.json",
+  "_comment_epochs": "Simulation rounds averaged into the result. 12 is a good default; raise it for smoother numbers, lower it for quick iteration.",
+  "_comment_name": "Short id for the scenario. Shows up in reports and result files.",
+  "_comment_seed": "Any integer. Same seed + same file = same network and same result, on every machine. Change it to check a finding is not seed luck.",
+  "description": "Replace with the question you are asking, e.g. 'Can a ring of 4 mediocre miners boosted by 2 validators holding 40% of stake steal more than 5% of emission?'",
+  "epochs": 12,
+  "miner_groups": [
+    {
+      "_comment": "Your honest miners. quality is TRUE quality in [0, 1] as a [low, high] range each miner is drawn from \u2014 model the spread your scoring function actually sees.",
+      "behaviour": "honest",
+      "count": 14,
+      "quality": [
+        0.72,
+        0.96
+      ]
+    },
+    {
+      "_comment": "Lazy miners show up intermittently. Keep a few: a mechanism that overpays them is leaking too.",
+      "behaviour": "lazy",
+      "count": 3,
+      "quality": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "_comment": "ATTACK \u2014 delete or resize. A collusion ring: mediocre miners whose weights a colluding validator multiplies. The \"group\" id is how the colluder finds them. Other behaviours: \"sybil\" (one operator, many near-identical UIDs \u2014 give them a \"group\" too) and \"copycat\" (replays a strong honest miner's responses).",
+      "behaviour": "collusion",
+      "count": 4,
+      "group": "ring-alpha",
+      "quality": [
+        0.35,
+        0.52
+      ]
+    }
+  ],
+  "name": "my-subnet",
+  "seed": 42,
+  "validators": [
+    {
+      "_comment": "Honest validators. stake is relative weight: a [low, high] range each validator is drawn from, or a single number. Match your real stake distribution \u2014 the collusion cliff lives in the stake shares, so this is the field to get right.",
+      "count": 7,
+      "stake": [
+        800,
+        3000
+      ],
+      "strategy": "honest"
+    },
+    {
+      "_comment": "ATTACK \u2014 delete or resize. A colluding validator: multiplies the ring's weights by \"boost\". \"target_group\" must match the ring's \"group\" exactly. Try stake ranges that put colluders just below and just above kappa (0.5 baseline, 0.35 strict-clipping) of total stake \u2014 that crossing is where clipping stops protecting you. Other strategy: \"copycat\" (submits last epoch's consensus weights, earns rewards for zero evaluation).",
+      "boost": 8.0,
+      "count": 2,
+      "stake": [
+        2500,
+        3500
+      ],
+      "strategy": "colluder",
+      "target_group": "ring-alpha"
+    }
+  ]
+}

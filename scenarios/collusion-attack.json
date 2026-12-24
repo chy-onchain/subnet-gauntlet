@@ -1,0 +1,53 @@
+{
+  "description": "A 5-miner ring of mediocre quality is boosted 8x by 3 colluding validators who together hold just over half of validator stake (captured via delegation). Kappa clipping has a cliff at the colluders' stake share: below it the boost is clipped away, above it the ring steals emission at scale. Question: how much, and which mechanism variant stops it?",
+  "epochs": 12,
+  "miner_groups": [
+    {
+      "behaviour": "honest",
+      "count": 14,
+      "quality": [
+        0.72,
+        0.96
+      ]
+    },
+    {
+      "behaviour": "lazy",
+      "count": 3,
+      "quality": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "behaviour": "collusion",
+      "count": 5,
+      "group": "ring-alpha",
+      "quality": [
+        0.35,
+        0.52
+      ]
+    }
+  ],
+  "name": "collusion-attack",
+  "seed": 1337,
+  "validators": [
+    {
+      "strategy": "honest",
+      "count": 7,
+      "stake": [
+        800,
+        3000
+      ]
+    },
+    {
+      "strategy": "colluder",
+      "count": 3,
+      "stake": [
+        4000,
+        5000
+      ],
+      "boost": 8.0,
+      "target_group": "ring-alpha"
+    }
+  ]
+}
