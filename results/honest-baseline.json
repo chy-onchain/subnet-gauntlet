@@ -1,0 +1,283 @@
+{
+  "scenario": "honest-baseline",
+  "description": "Control group: honest miners, a few lazy ones, all validators honest. Any mechanism that 'fixes' attacks by also hurting this scenario is a bad mechanism.",
+  "seed": 42,
+  "epochs": 12,
+  "mechanism": {
+    "name": "baseline",
+    "kappa": 0.5,
+    "diversity_penalty": 0.0,
+    "support_penalty": 0.0,
+    "similarity_threshold": 0.95
+  },
+  "miners": [
+    {
+      "id": "honest-11",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9531,
+      "emission_share": 0.101812,
+      "quality_share": 0.071556,
+      "emission_vs_quality": 1.423,
+      "max_fingerprint_similarity": 0.7304
+    },
+    {
+      "id": "honest-08",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9463,
+      "emission_share": 0.100061,
+      "quality_share": 0.071045,
+      "emission_vs_quality": 1.408,
+      "max_fingerprint_similarity": 0.5859
+    },
+    {
+      "id": "honest-06",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9448,
+      "emission_share": 0.099889,
+      "quality_share": 0.070933,
+      "emission_vs_quality": 1.408,
+      "max_fingerprint_similarity": 0.616
+    },
+    {
+      "id": "honest-02",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8614,
+      "emission_share": 0.077299,
+      "quality_share": 0.064671,
+      "emission_vs_quality": 1.195,
+      "max_fingerprint_similarity": 0.7573
+    },
+    {
+      "id": "honest-09",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8547,
+      "emission_share": 0.073711,
+      "quality_share": 0.064168,
+      "emission_vs_quality": 1.149,
+      "max_fingerprint_similarity": 0.5549
+    },
+    {
+      "id": "honest-07",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8537,
+      "emission_share": 0.072044,
+      "quality_share": 0.064093,
+      "emission_vs_quality": 1.124,
+      "max_fingerprint_similarity": 0.4384
+    },
+    {
+      "id": "honest-04",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8525,
+      "emission_share": 0.069885,
+      "quality_share": 0.064003,
+      "emission_vs_quality": 1.092,
+      "max_fingerprint_similarity": 0.5513
+    },
+    {
+      "id": "honest-12",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8243,
+      "emission_share": 0.066439,
+      "quality_share": 0.061886,
+      "emission_vs_quality": 1.074,
+      "max_fingerprint_similarity": 0.5959
+    },
+    {
+      "id": "honest-01",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8213,
+      "emission_share": 0.064196,
+      "quality_share": 0.061661,
+      "emission_vs_quality": 1.041,
+      "max_fingerprint_similarity": 0.5532
+    },
+    {
+      "id": "honest-14",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7978,
+      "emission_share": 0.058931,
+      "quality_share": 0.059896,
+      "emission_vs_quality": 0.984,
+      "max_fingerprint_similarity": 0.8348
+    },
+    {
+      "id": "honest-13",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7916,
+      "emission_share": 0.056588,
+      "quality_share": 0.059431,
+      "emission_vs_quality": 0.952,
+      "max_fingerprint_similarity": 0.454
+    },
+    {
+      "id": "honest-03",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7423,
+      "emission_share": 0.04862,
+      "quality_share": 0.055729,
+      "emission_vs_quality": 0.872,
+      "max_fingerprint_similarity": 0.6611
+    },
+    {
+      "id": "honest-05",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7392,
+      "emission_share": 0.046084,
+      "quality_share": 0.055497,
+      "emission_vs_quality": 0.83,
+      "max_fingerprint_similarity": 0.5859
+    },
+    {
+      "id": "honest-10",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7313,
+      "emission_share": 0.044532,
+      "quality_share": 0.054904,
+      "emission_vs_quality": 0.811,
+      "max_fingerprint_similarity": 0.7573
+    },
+    {
+      "id": "lazy-02",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.4745,
+      "emission_share": 0.007909,
+      "quality_share": 0.035624,
+      "emission_vs_quality": 0.222,
+      "max_fingerprint_similarity": 0.5627
+    },
+    {
+      "id": "lazy-04",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.4262,
+      "emission_share": 0.004923,
+      "quality_share": 0.031998,
+      "emission_vs_quality": 0.154,
+      "max_fingerprint_similarity": 0.8348
+    },
+    {
+      "id": "lazy-03",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.3876,
+      "emission_share": 0.003676,
+      "quality_share": 0.0291,
+      "emission_vs_quality": 0.126,
+      "max_fingerprint_similarity": 0.4165
+    },
+    {
+      "id": "lazy-01",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.3171,
+      "emission_share": 0.003402,
+      "quality_share": 0.023807,
+      "emission_vs_quality": 0.143,
+      "max_fingerprint_similarity": 0.7304
+    }
+  ],
+  "validators": [
+    {
+      "id": "val-honest-01",
+      "strategy": "honest",
+      "stake": 1532.61,
+      "stake_share": 0.0901,
+      "trust": 0.975,
+      "bond": 1494.36
+    },
+    {
+      "id": "val-honest-02",
+      "strategy": "honest",
+      "stake": 3697.34,
+      "stake_share": 0.2173,
+      "trust": 0.9778,
+      "bond": 3615.39
+    },
+    {
+      "id": "val-honest-03",
+      "strategy": "honest",
+      "stake": 3550.83,
+      "stake_share": 0.2086,
+      "trust": 0.9773,
+      "bond": 3470.39
+    },
+    {
+      "id": "val-honest-04",
+      "strategy": "honest",
+      "stake": 1026.74,
+      "stake_share": 0.0603,
+      "trust": 0.9726,
+      "bond": 998.61
+    },
+    {
+      "id": "val-honest-05",
+      "strategy": "honest",
+      "stake": 1561.61,
+      "stake_share": 0.0918,
+      "trust": 0.9734,
+      "bond": 1520.05
+    },
+    {
+      "id": "val-honest-06",
+      "strategy": "honest",
+      "stake": 2940.73,
+      "stake_share": 0.1728,
+      "trust": 0.9766,
+      "bond": 2871.93
+    },
+    {
+      "id": "val-honest-07",
+      "strategy": "honest",
+      "stake": 1485.56,
+      "stake_share": 0.0873,
+      "trust": 0.9731,
+      "bond": 1445.67
+    },
+    {
+      "id": "val-honest-08",
+      "strategy": "honest",
+      "stake": 1223.4,
+      "stake_share": 0.0719,
+      "trust": 0.9737,
+      "bond": 1191.17
+    }
+  ],
+  "summary": {
+    "attacker_emission_share": 0,
+    "honest_emission_share": 0.98009,
+    "lazy_emission_share": 0.01991,
+    "emission_gini": 0.3168,
+    "emission_hhi": 0.0736,
+    "miner_count": 18,
+    "validator_count": 8
+  },
+  "detections": [
+    {
+      "type": "emission-concentration",
+      "subject": "honest-baseline",
+      "evidence": {
+        "gini": 0.3168,
+        "hhi": 0.0736,
+        "attacker_emission_share": 0,
+        "honest_emission_share": 0.98009
+      },
+      "explanation": "Attackers capture 0.0% of emission vs 98.0% for honest miners (Gini 0.317, HHI 0.074)."
+    }
+  ]
+}

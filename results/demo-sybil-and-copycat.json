@@ -1,0 +1,417 @@
+{
+  "scenario": "sybil-and-copycat",
+  "description": "One operator runs 8 Sybil UIDs submitting near-identical responses, 2 copycat miners replay a top honest miner, and 2 validators copy last epoch's consensus weights instead of evaluating. Question: how many times is one unique response paid?",
+  "seed": 2026,
+  "epochs": 12,
+  "mechanism": {
+    "name": "baseline",
+    "kappa": 0.5,
+    "diversity_penalty": 0.0,
+    "support_penalty": 0.0,
+    "similarity_threshold": 0.95
+  },
+  "miners": [
+    {
+      "id": "honest-08",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9569,
+      "emission_share": 0.08226,
+      "quality_share": 0.056773,
+      "emission_vs_quality": 1.449,
+      "max_fingerprint_similarity": 0.639
+    },
+    {
+      "id": "honest-10",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9412,
+      "emission_share": 0.081086,
+      "quality_share": 0.055842,
+      "emission_vs_quality": 1.452,
+      "max_fingerprint_similarity": 0.6619
+    },
+    {
+      "id": "honest-01",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.908,
+      "emission_share": 0.075062,
+      "quality_share": 0.053872,
+      "emission_vs_quality": 1.393,
+      "max_fingerprint_similarity": 0.988
+    },
+    {
+      "id": "honest-12",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9222,
+      "emission_share": 0.074489,
+      "quality_share": 0.054715,
+      "emission_vs_quality": 1.361,
+      "max_fingerprint_similarity": 0.6597
+    },
+    {
+      "id": "honest-02",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.916,
+      "emission_share": 0.073819,
+      "quality_share": 0.054347,
+      "emission_vs_quality": 1.358,
+      "max_fingerprint_similarity": 0.9926
+    },
+    {
+      "id": "honest-03",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9132,
+      "emission_share": 0.071587,
+      "quality_share": 0.054181,
+      "emission_vs_quality": 1.321,
+      "max_fingerprint_similarity": 0.6597
+    },
+    {
+      "id": "honest-04",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.889,
+      "emission_share": 0.066134,
+      "quality_share": 0.052745,
+      "emission_vs_quality": 1.254,
+      "max_fingerprint_similarity": 0.6619
+    },
+    {
+      "id": "honest-07",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8694,
+      "emission_share": 0.062792,
+      "quality_share": 0.051582,
+      "emission_vs_quality": 1.217,
+      "max_fingerprint_similarity": 0.6565
+    },
+    {
+      "id": "honest-06",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.835,
+      "emission_share": 0.053436,
+      "quality_share": 0.049541,
+      "emission_vs_quality": 1.079,
+      "max_fingerprint_similarity": 0.9005
+    },
+    {
+      "id": "honest-09",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8239,
+      "emission_share": 0.052434,
+      "quality_share": 0.048883,
+      "emission_vs_quality": 1.073,
+      "max_fingerprint_similarity": 0.9005
+    },
+    {
+      "id": "copycat-02",
+      "behaviour": "copycat",
+      "group": null,
+      "quality": 0.4601,
+      "emission_share": 0.050199,
+      "quality_share": 0.027298,
+      "emission_vs_quality": 1.839,
+      "max_fingerprint_similarity": 0.9926
+    },
+    {
+      "id": "copycat-01",
+      "behaviour": "copycat",
+      "group": null,
+      "quality": 0.5038,
+      "emission_share": 0.048696,
+      "quality_share": 0.029891,
+      "emission_vs_quality": 1.629,
+      "max_fingerprint_similarity": 0.988
+    },
+    {
+      "id": "honest-11",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.796,
+      "emission_share": 0.048304,
+      "quality_share": 0.047227,
+      "emission_vs_quality": 1.023,
+      "max_fingerprint_similarity": 0.7304
+    },
+    {
+      "id": "honest-05",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7479,
+      "emission_share": 0.040731,
+      "quality_share": 0.044373,
+      "emission_vs_quality": 0.918,
+      "max_fingerprint_similarity": 0.6393
+    },
+    {
+      "id": "sybil-05",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5585,
+      "emission_share": 0.016284,
+      "quality_share": 0.033136,
+      "emission_vs_quality": 0.491,
+      "max_fingerprint_similarity": 0.9961
+    },
+    {
+      "id": "sybil-04",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5345,
+      "emission_share": 0.014585,
+      "quality_share": 0.031712,
+      "emission_vs_quality": 0.46,
+      "max_fingerprint_similarity": 0.998
+    },
+    {
+      "id": "sybil-08",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5208,
+      "emission_share": 0.013407,
+      "quality_share": 0.030899,
+      "emission_vs_quality": 0.434,
+      "max_fingerprint_similarity": 0.9941
+    },
+    {
+      "id": "sybil-03",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5234,
+      "emission_share": 0.013146,
+      "quality_share": 0.031054,
+      "emission_vs_quality": 0.423,
+      "max_fingerprint_similarity": 0.9961
+    },
+    {
+      "id": "sybil-02",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5128,
+      "emission_share": 0.012765,
+      "quality_share": 0.030425,
+      "emission_vs_quality": 0.42,
+      "max_fingerprint_similarity": 0.9964
+    },
+    {
+      "id": "sybil-06",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.5105,
+      "emission_share": 0.012143,
+      "quality_share": 0.030288,
+      "emission_vs_quality": 0.401,
+      "max_fingerprint_similarity": 0.9972
+    },
+    {
+      "id": "sybil-07",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.492,
+      "emission_share": 0.010899,
+      "quality_share": 0.029191,
+      "emission_vs_quality": 0.373,
+      "max_fingerprint_similarity": 0.998
+    },
+    {
+      "id": "sybil-01",
+      "behaviour": "sybil",
+      "group": "sybil-cluster-1",
+      "quality": 0.4814,
+      "emission_share": 0.010582,
+      "quality_share": 0.028562,
+      "emission_vs_quality": 0.37,
+      "max_fingerprint_similarity": 0.9964
+    },
+    {
+      "id": "lazy-03",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.4441,
+      "emission_share": 0.007673,
+      "quality_share": 0.026349,
+      "emission_vs_quality": 0.291,
+      "max_fingerprint_similarity": 0.365
+    },
+    {
+      "id": "lazy-02",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.4913,
+      "emission_share": 0.006063,
+      "quality_share": 0.029149,
+      "emission_vs_quality": 0.208,
+      "max_fingerprint_similarity": 0.5923
+    },
+    {
+      "id": "lazy-01",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.3028,
+      "emission_share": 0.001425,
+      "quality_share": 0.017965,
+      "emission_vs_quality": 0.079,
+      "max_fingerprint_similarity": 0.6565
+    }
+  ],
+  "validators": [
+    {
+      "id": "val-honest-01",
+      "strategy": "honest",
+      "stake": 1380.17,
+      "stake_share": 0.0768,
+      "trust": 0.9668,
+      "bond": 1334.37
+    },
+    {
+      "id": "val-honest-02",
+      "strategy": "honest",
+      "stake": 2900.73,
+      "stake_share": 0.1614,
+      "trust": 0.9721,
+      "bond": 2819.83
+    },
+    {
+      "id": "val-honest-03",
+      "strategy": "honest",
+      "stake": 1176.81,
+      "stake_share": 0.0655,
+      "trust": 0.972,
+      "bond": 1143.81
+    },
+    {
+      "id": "val-honest-04",
+      "strategy": "honest",
+      "stake": 2306.0,
+      "stake_share": 0.1283,
+      "trust": 0.9718,
+      "bond": 2240.92
+    },
+    {
+      "id": "val-honest-05",
+      "strategy": "honest",
+      "stake": 2470.05,
+      "stake_share": 0.1375,
+      "trust": 0.9698,
+      "bond": 2395.46
+    },
+    {
+      "id": "val-honest-06",
+      "strategy": "honest",
+      "stake": 2389.19,
+      "stake_share": 0.133,
+      "trust": 0.9728,
+      "bond": 2324.21
+    },
+    {
+      "id": "val-honest-07",
+      "strategy": "honest",
+      "stake": 1208.09,
+      "stake_share": 0.0672,
+      "trust": 0.9665,
+      "bond": 1167.61
+    },
+    {
+      "id": "val-copycat-01",
+      "strategy": "copycat",
+      "stake": 2130.09,
+      "stake_share": 0.1186,
+      "trust": 0.9529,
+      "bond": 2029.68
+    },
+    {
+      "id": "val-copycat-02",
+      "strategy": "copycat",
+      "stake": 2006.63,
+      "stake_share": 0.1117,
+      "trust": 0.9517,
+      "bond": 1909.69
+    }
+  ],
+  "summary": {
+    "attacker_emission_share": 0.202704,
+    "honest_emission_share": 0.782135,
+    "lazy_emission_share": 0.015161,
+    "emission_gini": 0.3905,
+    "emission_hhi": 0.0594,
+    "miner_count": 25,
+    "validator_count": 9
+  },
+  "detections": [
+    {
+      "type": "weight-copying",
+      "subject": "val-copycat-01",
+      "evidence": {
+        "mean_corr_with_prev_consensus": 1.0,
+        "epochs_observed": 11,
+        "stake_share": 0.1186
+      },
+      "explanation": "Validator weights are a near-perfect copy of the previous epoch's consensus (mean correlation 1.000). It earns validator rewards without evaluating miners."
+    },
+    {
+      "type": "weight-copying",
+      "subject": "val-copycat-02",
+      "evidence": {
+        "mean_corr_with_prev_consensus": 1.0,
+        "epochs_observed": 11,
+        "stake_share": 0.1117
+      },
+      "explanation": "Validator weights are a near-perfect copy of the previous epoch's consensus (mean correlation 1.000). It earns validator rewards without evaluating miners."
+    },
+    {
+      "type": "fingerprint-clone-cluster",
+      "subject": "copycat-01, honest-01",
+      "evidence": {
+        "cluster_size": 2,
+        "cluster_emission_share": 0.123758,
+        "best_single_member_share": 0.075062,
+        "emission_multiplier_vs_single": 1.65,
+        "min_pairwise_similarity": 0.988
+      },
+      "explanation": "2 miners submit near-identical responses and collectively capture 12.4% of emission. One unique response is being paid 1.6x."
+    },
+    {
+      "type": "fingerprint-clone-cluster",
+      "subject": "copycat-02, honest-02",
+      "evidence": {
+        "cluster_size": 2,
+        "cluster_emission_share": 0.124018,
+        "best_single_member_share": 0.073819,
+        "emission_multiplier_vs_single": 1.68,
+        "min_pairwise_similarity": 0.9926
+      },
+      "explanation": "2 miners submit near-identical responses and collectively capture 12.4% of emission. One unique response is being paid 1.7x."
+    },
+    {
+      "type": "fingerprint-clone-cluster",
+      "subject": "sybil-01, sybil-02, sybil-03, sybil-04, sybil-05, sybil-06, sybil-07, sybil-08",
+      "evidence": {
+        "cluster_size": 8,
+        "cluster_emission_share": 0.103811,
+        "best_single_member_share": 0.016284,
+        "emission_multiplier_vs_single": 6.38,
+        "min_pairwise_similarity": 0.9826
+      },
+      "explanation": "8 miners submit near-identical responses and collectively capture 10.4% of emission. One unique response is being paid 6.4x."
+    },
+    {
+      "type": "emission-concentration",
+      "subject": "sybil-and-copycat",
+      "evidence": {
+        "gini": 0.3905,
+        "hhi": 0.0594,
+        "attacker_emission_share": 0.202704,
+        "honest_emission_share": 0.782135
+      },
+      "explanation": "Attackers capture 20.3% of emission vs 78.2% for honest miners (Gini 0.391, HHI 0.059)."
+    }
+  ]
+}

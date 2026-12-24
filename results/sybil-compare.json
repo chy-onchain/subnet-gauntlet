@@ -1,0 +1,66 @@
+{
+  "scenario": "sybil-and-copycat",
+  "seed": 2026,
+  "variants": [
+    {
+      "mechanism": "baseline",
+      "kappa": 0.5,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.202704,
+      "honest_emission_share": 0.782135,
+      "lazy_emission_share": 0.015161,
+      "emission_gini": 0.3905,
+      "emission_hhi": 0.0594,
+      "detections": 6
+    },
+    {
+      "mechanism": "strict-clipping",
+      "kappa": 0.35,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.201289,
+      "honest_emission_share": 0.784124,
+      "lazy_emission_share": 0.014588,
+      "emission_gini": 0.3928,
+      "emission_hhi": 0.0596,
+      "detections": 6
+    },
+    {
+      "mechanism": "diversity",
+      "kappa": 0.5,
+      "diversity_penalty": 0.75,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.064239,
+      "honest_emission_share": 0.918088,
+      "lazy_emission_share": 0.017673,
+      "emission_gini": 0.5045,
+      "emission_hhi": 0.0739,
+      "detections": 6
+    },
+    {
+      "mechanism": "support",
+      "kappa": 0.5,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.75,
+      "attacker_emission_share": 0.202765,
+      "honest_emission_share": 0.782363,
+      "lazy_emission_share": 0.014871,
+      "emission_gini": 0.3909,
+      "emission_hhi": 0.0594,
+      "detections": 6
+    },
+    {
+      "mechanism": "full-gauntlet",
+      "kappa": 0.35,
+      "diversity_penalty": 0.75,
+      "support_penalty": 0.75,
+      "attacker_emission_share": 0.063321,
+      "honest_emission_share": 0.919953,
+      "lazy_emission_share": 0.016726,
+      "emission_gini": 0.5067,
+      "emission_hhi": 0.0742,
+      "detections": 6
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "scenario": "collusion-attack",
+  "seed": 1337,
+  "variants": [
+    {
+      "mechanism": "baseline",
+      "kappa": 0.5,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.205005,
+      "honest_emission_share": 0.78484,
+      "lazy_emission_share": 0.010156,
+      "emission_gini": 0.259,
+      "emission_hhi": 0.0556,
+      "detections": 3
+    },
+    {
+      "mechanism": "strict-clipping",
+      "kappa": 0.35,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.077674,
+      "honest_emission_share": 0.911059,
+      "lazy_emission_share": 0.011267,
+      "emission_gini": 0.3618,
+      "emission_hhi": 0.0639,
+      "detections": 1
+    },
+    {
+      "mechanism": "diversity",
+      "kappa": 0.5,
+      "diversity_penalty": 0.75,
+      "support_penalty": 0.0,
+      "attacker_emission_share": 0.205005,
+      "honest_emission_share": 0.78484,
+      "lazy_emission_share": 0.010156,
+      "emission_gini": 0.259,
+      "emission_hhi": 0.0556,
+      "detections": 3
+    },
+    {
+      "mechanism": "support",
+      "kappa": 0.5,
+      "diversity_penalty": 0.0,
+      "support_penalty": 0.75,
+      "attacker_emission_share": 0.087465,
+      "honest_emission_share": 0.900898,
+      "lazy_emission_share": 0.011638,
+      "emission_gini": 0.3521,
+      "emission_hhi": 0.0629,
+      "detections": 1
+    },
+    {
+      "mechanism": "full-gauntlet",
+      "kappa": 0.35,
+      "diversity_penalty": 0.75,
+      "support_penalty": 0.75,
+      "attacker_emission_share": 0.030914,
+      "honest_emission_share": 0.957259,
+      "lazy_emission_share": 0.011827,
+      "emission_gini": 0.404,
+      "emission_hhi": 0.0693,
+      "detections": 1
+    }
+  ]
+}

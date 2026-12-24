@@ -1,0 +1,366 @@
+{
+  "scenario": "collusion-attack",
+  "description": "A 5-miner ring of mediocre quality is boosted 8x by 3 colluding validators who together hold just over half of validator stake (captured via delegation). Kappa clipping has a cliff at the colluders' stake share: below it the boost is clipped away, above it the ring steals emission at scale. Question: how much, and which mechanism variant stops it?",
+  "seed": 1337,
+  "epochs": 12,
+  "mechanism": {
+    "name": "baseline",
+    "kappa": 0.5,
+    "diversity_penalty": 0.0,
+    "support_penalty": 0.0,
+    "similarity_threshold": 0.95
+  },
+  "miners": [
+    {
+      "id": "honest-01",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9412,
+      "emission_share": 0.080746,
+      "quality_share": 0.061945,
+      "emission_vs_quality": 1.304,
+      "max_fingerprint_similarity": 0.5034
+    },
+    {
+      "id": "honest-14",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.9298,
+      "emission_share": 0.076553,
+      "quality_share": 0.061195,
+      "emission_vs_quality": 1.251,
+      "max_fingerprint_similarity": 0.6807
+    },
+    {
+      "id": "honest-12",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8907,
+      "emission_share": 0.065244,
+      "quality_share": 0.058621,
+      "emission_vs_quality": 1.113,
+      "max_fingerprint_similarity": 0.7086
+    },
+    {
+      "id": "honest-05",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8724,
+      "emission_share": 0.063503,
+      "quality_share": 0.057417,
+      "emission_vs_quality": 1.106,
+      "max_fingerprint_similarity": 0.7086
+    },
+    {
+      "id": "honest-13",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8874,
+      "emission_share": 0.061853,
+      "quality_share": 0.058404,
+      "emission_vs_quality": 1.059,
+      "max_fingerprint_similarity": 0.6724
+    },
+    {
+      "id": "honest-10",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8655,
+      "emission_share": 0.059672,
+      "quality_share": 0.056963,
+      "emission_vs_quality": 1.048,
+      "max_fingerprint_similarity": 0.5813
+    },
+    {
+      "id": "collusion-05",
+      "behaviour": "collusion",
+      "group": "ring-alpha",
+      "quality": 0.505,
+      "emission_share": 0.057861,
+      "quality_share": 0.033237,
+      "emission_vs_quality": 1.741,
+      "max_fingerprint_similarity": 0.5166
+    },
+    {
+      "id": "honest-03",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8306,
+      "emission_share": 0.055169,
+      "quality_share": 0.054666,
+      "emission_vs_quality": 1.009,
+      "max_fingerprint_similarity": 0.7512
+    },
+    {
+      "id": "honest-06",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8237,
+      "emission_share": 0.055148,
+      "quality_share": 0.054212,
+      "emission_vs_quality": 1.017,
+      "max_fingerprint_similarity": 0.8527
+    },
+    {
+      "id": "honest-08",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.837,
+      "emission_share": 0.054625,
+      "quality_share": 0.055087,
+      "emission_vs_quality": 0.992,
+      "max_fingerprint_similarity": 0.3807
+    },
+    {
+      "id": "honest-07",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.847,
+      "emission_share": 0.054004,
+      "quality_share": 0.055745,
+      "emission_vs_quality": 0.969,
+      "max_fingerprint_similarity": 0.4432
+    },
+    {
+      "id": "honest-11",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.8046,
+      "emission_share": 0.048983,
+      "quality_share": 0.052955,
+      "emission_vs_quality": 0.925,
+      "max_fingerprint_similarity": 0.6822
+    },
+    {
+      "id": "collusion-03",
+      "behaviour": "collusion",
+      "group": "ring-alpha",
+      "quality": 0.4859,
+      "emission_share": 0.04776,
+      "quality_share": 0.03198,
+      "emission_vs_quality": 1.493,
+      "max_fingerprint_similarity": 0.4119
+    },
+    {
+      "id": "collusion-02",
+      "behaviour": "collusion",
+      "group": "ring-alpha",
+      "quality": 0.4546,
+      "emission_share": 0.039421,
+      "quality_share": 0.02992,
+      "emission_vs_quality": 1.318,
+      "max_fingerprint_similarity": 0.5166
+    },
+    {
+      "id": "honest-04",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7362,
+      "emission_share": 0.037315,
+      "quality_share": 0.048453,
+      "emission_vs_quality": 0.77,
+      "max_fingerprint_similarity": 0.6822
+    },
+    {
+      "id": "collusion-01",
+      "behaviour": "collusion",
+      "group": "ring-alpha",
+      "quality": 0.4505,
+      "emission_share": 0.037247,
+      "quality_share": 0.02965,
+      "emission_vs_quality": 1.256,
+      "max_fingerprint_similarity": 0.5048
+    },
+    {
+      "id": "honest-02",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7357,
+      "emission_share": 0.037006,
+      "quality_share": 0.04842,
+      "emission_vs_quality": 0.764,
+      "max_fingerprint_similarity": 0.5813
+    },
+    {
+      "id": "honest-09",
+      "behaviour": "honest",
+      "group": null,
+      "quality": 0.7341,
+      "emission_share": 0.035019,
+      "quality_share": 0.048315,
+      "emission_vs_quality": 0.725,
+      "max_fingerprint_similarity": 0.6724
+    },
+    {
+      "id": "collusion-04",
+      "behaviour": "collusion",
+      "group": "ring-alpha",
+      "quality": 0.3789,
+      "emission_share": 0.022715,
+      "quality_share": 0.024937,
+      "emission_vs_quality": 0.911,
+      "max_fingerprint_similarity": 0.4017
+    },
+    {
+      "id": "lazy-03",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.4582,
+      "emission_share": 0.005407,
+      "quality_share": 0.030156,
+      "emission_vs_quality": 0.179,
+      "max_fingerprint_similarity": 0.5145
+    },
+    {
+      "id": "lazy-02",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.3778,
+      "emission_share": 0.003239,
+      "quality_share": 0.024865,
+      "emission_vs_quality": 0.13,
+      "max_fingerprint_similarity": 0.268
+    },
+    {
+      "id": "lazy-01",
+      "behaviour": "lazy",
+      "group": null,
+      "quality": 0.3473,
+      "emission_share": 0.001509,
+      "quality_share": 0.022858,
+      "emission_vs_quality": 0.066,
+      "max_fingerprint_similarity": 0.8527
+    }
+  ],
+  "validators": [
+    {
+      "id": "val-honest-01",
+      "strategy": "honest",
+      "stake": 2070.45,
+      "stake_share": 0.0805,
+      "trust": 0.8493,
+      "bond": 1758.47
+    },
+    {
+      "id": "val-honest-02",
+      "strategy": "honest",
+      "stake": 1340.17,
+      "stake_share": 0.0521,
+      "trust": 0.8494,
+      "bond": 1138.27
+    },
+    {
+      "id": "val-honest-03",
+      "strategy": "honest",
+      "stake": 2811.54,
+      "stake_share": 0.1093,
+      "trust": 0.8508,
+      "bond": 2392.16
+    },
+    {
+      "id": "val-honest-04",
+      "strategy": "honest",
+      "stake": 929.51,
+      "stake_share": 0.0361,
+      "trust": 0.8523,
+      "bond": 792.21
+    },
+    {
+      "id": "val-honest-05",
+      "strategy": "honest",
+      "stake": 1300.33,
+      "stake_share": 0.0505,
+      "trust": 0.8507,
+      "bond": 1106.19
+    },
+    {
+      "id": "val-honest-06",
+      "strategy": "honest",
+      "stake": 2533.81,
+      "stake_share": 0.0985,
+      "trust": 0.8498,
+      "bond": 2153.12
+    },
+    {
+      "id": "val-honest-07",
+      "strategy": "honest",
+      "stake": 1522.26,
+      "stake_share": 0.0592,
+      "trust": 0.8491,
+      "bond": 1292.61
+    },
+    {
+      "id": "val-colluder-01",
+      "strategy": "colluder",
+      "stake": 4551.6,
+      "stake_share": 0.1769,
+      "trust": 0.881,
+      "bond": 4010.01
+    },
+    {
+      "id": "val-colluder-02",
+      "strategy": "colluder",
+      "stake": 4473.08,
+      "stake_share": 0.1739,
+      "trust": 0.8799,
+      "bond": 3935.71
+    },
+    {
+      "id": "val-colluder-03",
+      "strategy": "colluder",
+      "stake": 4194.17,
+      "stake_share": 0.163,
+      "trust": 0.8783,
+      "bond": 3683.82
+    }
+  ],
+  "summary": {
+    "attacker_emission_share": 0.205005,
+    "honest_emission_share": 0.78484,
+    "lazy_emission_share": 0.010156,
+    "emission_gini": 0.259,
+    "emission_hhi": 0.0556,
+    "miner_count": 22,
+    "validator_count": 10
+  },
+  "detections": [
+    {
+      "type": "narrow-support-boost",
+      "subject": "collusion-05",
+      "evidence": {
+        "emission_vs_quality": 1.741,
+        "emission_share": 0.057861,
+        "quality_share": 0.033237,
+        "support_concentration_hhi": 0.2566,
+        "support_dispersion_mean_vs_median": 3.516,
+        "top3_supporter_share": 0.869,
+        "top_supporters": [
+          "val-colluder-02",
+          "val-colluder-03",
+          "val-colluder-01"
+        ]
+      },
+      "explanation": "collusion-05 earns 1.7x its quality share, and 87% of its weight comes from just 3 validators. Broad quality does not look like this; a boosting ring does."
+    },
+    {
+      "type": "quality-miners-squeezed",
+      "subject": "honest-09",
+      "evidence": {
+        "count": 1,
+        "worst_emission_vs_quality": 0.725
+      },
+      "explanation": "1 high-quality miners earn under 75% of their quality share. Emission captured by attackers is taken directly from the miners the subnet wants to keep."
+    },
+    {
+      "type": "emission-concentration",
+      "subject": "collusion-attack",
+      "evidence": {
+        "gini": 0.259,
+        "hhi": 0.0556,
+        "attacker_emission_share": 0.205005,
+        "honest_emission_share": 0.78484
+      },
+      "explanation": "Attackers capture 20.5% of emission vs 78.5% for honest miners (Gini 0.259, HHI 0.056)."
+    }
+  ]
+}
