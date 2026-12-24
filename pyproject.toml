@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "subnet-gauntlet"
+version = "0.2.0"
+description = "Local stress-test simulator for Bittensor subnet incentive mechanisms: collusion, Sybil, and weight-copying attacks, with mechanism A/B comparison."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+subnet-gauntlet = "subnet_gauntlet.cli:main"
+
+[tool.setuptools]
+packages = ["subnet_gauntlet"]
