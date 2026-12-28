@@ -92,6 +92,22 @@ support             0.50  0.00  0.75     8.75%   90.09%   1.16%  0.352  attacker
 full-gauntlet       0.35  0.75  0.75     3.09%   95.73%   1.18%  0.404  attacker -84.9% vs baseline
 ```
 
+The `sweep` command finds exactly where your cliff is, on your own
+stake distribution:
+
+```
+$ python3 -m subnet_gauntlet sweep scenarios/collusion-attack.json
+Sweep kappa on 'collusion-attack' (base: baseline, seed 1337)
+     kappa   attacker    honest  attacker take
+      0.20     7.45%   91.43%  #######
+      0.35     7.77%   91.11%  ########
+      0.45     8.09%   90.74%  ########
+      0.50    20.50%   78.48%  #####################
+      0.60    18.73%   80.31%  ###################
+
+Cliff: kappa 0.45 -> 0.50 moves attacker take by +12.41% in one step.
+```
+
 The finding worth knowing before launch: **kappa clipping is a cliff, not
 a slope.** While colluders hold less than kappa of stake, their boost is
 clipped away almost entirely. The moment their stake share crosses kappa,
@@ -170,7 +186,7 @@ defences cost honest miners nothing when nobody is attacking.
 
 ## CLI
 
-Every subcommand has `--help` with examples. The five commands:
+Every subcommand has `--help` with examples. The six commands:
 
 ```bash
 # The whole story, no arguments: 3 scenarios + HTML/JSON reports
@@ -187,6 +203,11 @@ python3 -m subnet_gauntlet run scenarios/collusion-attack.json \
 python3 -m subnet_gauntlet compare scenarios/collusion-attack.json \
     --html results/compare.html
 
+# Sweep one knob across values and name the cliff step
+python3 -m subnet_gauntlet sweep scenarios/collusion-attack.json
+python3 -m subnet_gauntlet sweep scenarios/sybil-and-copycat.json \
+    --parameter diversity_penalty --values 0.25,0.50,0.75,0.90
+
 # List mechanism variants and what each defence does
 python3 -m subnet_gauntlet mechanisms
 ```
@@ -195,7 +216,7 @@ Sensible defaults throughout: `demo` needs no arguments, `run` defaults
 to the baseline mechanism, output directories are created for you.
 Also installable: `pip install .` provides the `subnet-gauntlet` command.
 The library API (`load_scenario`, `validate_scenario`, `simulate`,
-`compare_mechanisms`) is importable for embedding in a subnet's own test
+`compare_mechanisms`, `sweep_parameter`) is importable for embedding in a subnet's own test
 suite or CI, so a mechanism change that re-opens an attack fails a test
 instead of reaching testnet. Malformed scenarios raise `ScenarioError`
 with the field and the fix, in the library exactly as in the CLI.
@@ -222,8 +243,8 @@ with the field and the fix, in the library exactly as in the CLI.
 
 1. Import real metagraph snapshots (stake/weight matrices) as scenarios,
    so owners can replay their live subnet against attack injections.
-2. Adaptive attacker strategies (threshold-probing Sybils, rotating rings)
-   and parameter sweeps with sensitivity tables.
+2. Adaptive attacker strategies (threshold-probing Sybils, rotating rings).
+   (Parameter sweeps shipped in 0.3.0: `sweep` finds the kappa cliff.)
 3. CI mode: assert attacker take below a budget across a scenario suite,
    for subnet repos that want mechanism regression tests.
 4. Response-similarity adapters for common task types (text embeddings,
