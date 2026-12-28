@@ -1,0 +1,76 @@
+{
+  "parameter": "kappa",
+  "base_mechanism": "baseline",
+  "scenario": "collusion-attack",
+  "seed": 1337,
+  "rows": [
+    {
+      "value": 0.2,
+      "attacker_emission_share": 0.074528,
+      "honest_emission_share": 0.914345,
+      "lazy_emission_share": 0.011127,
+      "emission_gini": 0.3656
+    },
+    {
+      "value": 0.3,
+      "attacker_emission_share": 0.077638,
+      "honest_emission_share": 0.911186,
+      "lazy_emission_share": 0.011176,
+      "emission_gini": 0.3626
+    },
+    {
+      "value": 0.35,
+      "attacker_emission_share": 0.077674,
+      "honest_emission_share": 0.911059,
+      "lazy_emission_share": 0.011267,
+      "emission_gini": 0.3618
+    },
+    {
+      "value": 0.4,
+      "attacker_emission_share": 0.078443,
+      "honest_emission_share": 0.910171,
+      "lazy_emission_share": 0.011386,
+      "emission_gini": 0.3608
+    },
+    {
+      "value": 0.45,
+      "attacker_emission_share": 0.080931,
+      "honest_emission_share": 0.907408,
+      "lazy_emission_share": 0.01166,
+      "emission_gini": 0.358
+    },
+    {
+      "value": 0.5,
+      "attacker_emission_share": 0.205005,
+      "honest_emission_share": 0.78484,
+      "lazy_emission_share": 0.010156,
+      "emission_gini": 0.259
+    },
+    {
+      "value": 0.55,
+      "attacker_emission_share": 0.189076,
+      "honest_emission_share": 0.801339,
+      "lazy_emission_share": 0.009585,
+      "emission_gini": 0.2712
+    },
+    {
+      "value": 0.6,
+      "attacker_emission_share": 0.187345,
+      "honest_emission_share": 0.803075,
+      "lazy_emission_share": 0.00958,
+      "emission_gini": 0.2717
+    },
+    {
+      "value": 0.7,
+      "attacker_emission_share": 0.192998,
+      "honest_emission_share": 0.797338,
+      "lazy_emission_share": 0.009664,
+      "emission_gini": 0.2675
+    }
+  ],
+  "cliff": {
+    "from_value": 0.45,
+    "to_value": 0.5,
+    "delta": 0.124074
+  }
+}
