@@ -9,10 +9,11 @@ from .core import (
     expand_scenario,
     load_scenario,
     simulate,
+    sweep_parameter,
     validate_scenario,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 __all__ = [
     "MECHANISM_VARIANTS",
     "Mechanism",
@@ -22,6 +23,7 @@ __all__ = [
     "expand_scenario",
     "load_scenario",
     "simulate",
+    "sweep_parameter",
     "validate_scenario",
     "__version__",
 ]
