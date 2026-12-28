@@ -16,6 +16,7 @@ from subnet_gauntlet.core import (
     kappa_clip_threshold,
     load_scenario,
     simulate,
+    sweep_parameter,
     validate_scenario,
 )
 
@@ -311,6 +312,7 @@ class TestCLI(unittest.TestCase):
     def test_help_for_every_subcommand(self):
         for argv in (["--help"], ["demo", "--help"], ["run", "--help"],
                      ["compare", "--help"], ["validate", "--help"],
+                     ["sweep", "--help"],
                      ["mechanisms", "--help"]):
             stdout = io.StringIO()
             with contextlib.redirect_stdout(stdout), \
@@ -318,6 +320,32 @@ class TestCLI(unittest.TestCase):
                 cli_main(argv)
             self.assertEqual(ctx.exception.code, 0, argv)
             self.assertIn("usage:", stdout.getvalue())
+
+    def test_sweep_finds_the_kappa_cliff(self):
+        result = sweep_parameter(load("collusion-attack"), "kappa",
+                                 [0.35, 0.45, 0.50, 0.60])
+        rows = {r["value"]: r for r in result["rows"]}
+        self.assertLess(rows[0.45]["attacker_emission_share"], 0.10)
+        self.assertGreater(rows[0.50]["attacker_emission_share"], 0.18)
+        self.assertEqual(result["cliff"]["from_value"], 0.45)
+        self.assertEqual(result["cliff"]["to_value"], 0.50)
+        self.assertGreater(result["cliff"]["delta"], 0.10)
+
+    def test_sweep_rejects_bad_parameter_and_values(self):
+        scenario = load("collusion-attack")
+        with self.assertRaises(ScenarioError):
+            sweep_parameter(scenario, "tempo", [0.5])
+        with self.assertRaises(ScenarioError):
+            sweep_parameter(scenario, "kappa", [])
+        with self.assertRaises(ScenarioError):
+            sweep_parameter(scenario, "kappa", [1.5])
+
+    def test_sweep_cli_prints_cliff(self):
+        code, out, _ = self.run_cli(
+            ["sweep", str(SCENARIOS / "collusion-attack.json")])
+        self.assertEqual(code, 0)
+        self.assertIn("Cliff: kappa 0.45 -> 0.50", out)
+        self.assertIn("20.50%", out)
 
     def test_mechanisms_explains_each_variant(self):
         code, out, _ = self.run_cli(["mechanisms"])
