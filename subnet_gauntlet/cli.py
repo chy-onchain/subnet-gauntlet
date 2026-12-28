@@ -4,6 +4,7 @@
     python3 -m subnet_gauntlet compare scenarios/collusion-attack.json
     python3 -m subnet_gauntlet run scenarios/sybil-and-copycat.json \
         --out results/sybil.json --html results/sybil.html
+    python3 -m subnet_gauntlet sweep scenarios/collusion-attack.json
     python3 -m subnet_gauntlet validate scenarios/template.json
     python3 -m subnet_gauntlet mechanisms
 
@@ -25,6 +26,7 @@ from .core import (
     compare_mechanisms,
     load_scenario,
     simulate,
+    sweep_parameter,
 )
 from .report import html_report, terminal_compare, terminal_report
 
@@ -168,6 +170,38 @@ def _cmd_mechanisms() -> int:
     return 0
 
 
+def _cmd_sweep(scenario_path: str, parameter: str, values_text: str,
+               mechanism: str, out: str | None) -> int:
+    scenario = load_scenario(scenario_path)
+    try:
+        values = [float(v) for v in values_text.split(",") if v.strip()]
+    except ValueError:
+        raise ScenarioError(
+            f"sweep: --values {values_text!r} is not a comma-separated "
+            "list of numbers. Fix: e.g. --values 0.20,0.30,0.40,0.50."
+        ) from None
+    result = sweep_parameter(scenario, parameter, values,
+                             MECHANISM_VARIANTS[mechanism])
+    print(f"Sweep {parameter} on {scenario.name!r} "
+          f"(base: {mechanism}, seed {scenario.seed})")
+    print(f"{parameter:>10}  {'attacker':>9}  {'honest':>8}  attacker take")
+    for row in result["rows"]:
+        bar = "#" * round(row["attacker_emission_share"] * 100)
+        print(f"{row['value']:>10.2f}  "
+              f"{row['attacker_emission_share']:>8.2%}  "
+              f"{row['honest_emission_share']:>7.2%}  {bar}")
+    cliff = result["cliff"]
+    if cliff and abs(cliff["delta"]) >= 0.02:
+        print(f"\nCliff: {parameter} {cliff['from_value']:.2f} -> "
+              f"{cliff['to_value']:.2f} moves attacker take by "
+              f"{cliff['delta']:+.2%} in one step. That is the flip "
+              "point: on the wrong side of it, clipping stops "
+              "protecting you.")
+    if out:
+        _write(out, json.dumps(result, indent=2) + "\n")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="subnet-gauntlet",
@@ -241,6 +275,37 @@ def build_parser() -> argparse.ArgumentParser:
                          help="write HTML report (baseline + A/B table) "
                               "to this path")
 
+    sweep = sub.add_parser(
+        "sweep", help="sweep one mechanism knob and find the cliff",
+        description="Sweep one mechanism parameter (kappa, "
+                    "diversity_penalty, support_penalty) across values "
+                    "on the same scenario and seed, and name the cliff: "
+                    "the step where attacker take flips. Kappa clipping "
+                    "is a cliff at the colluders' stake share, not a "
+                    "slope; this finds exactly where yours is.",
+        epilog="Examples:\n"
+               "  python3 -m subnet_gauntlet sweep "
+               "scenarios/collusion-attack.json\n"
+               "  python3 -m subnet_gauntlet sweep "
+               "scenarios/sybil-and-copycat.json \\\n"
+               "      --parameter diversity_penalty "
+               "--values 0.25,0.50,0.75,0.90",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    sweep.add_argument("scenario", help="path to a scenario JSON file")
+    sweep.add_argument("--parameter", default="kappa",
+                       choices=["kappa", "diversity_penalty",
+                                "support_penalty"],
+                       help="knob to sweep (default: kappa)")
+    sweep.add_argument("--values",
+                       default="0.20,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.70",
+                       help="comma-separated values in (0, 1] "
+                            "(default: a kappa grid around 0.50)")
+    sweep.add_argument("--mechanism", default="baseline",
+                       choices=sorted(MECHANISM_VARIANTS),
+                       help="base variant the sweep starts from "
+                            "(default: baseline)")
+    sweep.add_argument("--out", help="write sweep JSON to this path")
+
     validate = sub.add_parser(
         "validate", help="check a scenario file and summarise it",
         description="Validate a scenario file without simulating: "
@@ -269,6 +334,9 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_validate(args.scenario)
         if args.command == "mechanisms":
             return _cmd_mechanisms()
+        if args.command == "sweep":
+            return _cmd_sweep(args.scenario, args.parameter,
+                              args.values, args.mechanism, args.out)
 
         scenario = load_scenario(args.scenario)
         if args.command == "run":
