@@ -885,3 +885,67 @@ def compare_mechanisms(scenario: Scenario,
             "detections": len(result["detections"]),
         })
     return rows
+
+
+SWEEPABLE_PARAMETERS = ("kappa", "diversity_penalty", "support_penalty")
+
+
+def sweep_parameter(scenario: Scenario, parameter: str,
+                    values: list[float],
+                    base: Mechanism | None = None) -> dict:
+    """Sweep one mechanism knob across values on the same scenario/seed.
+
+    This is the cliff-finder: kappa clipping does not degrade smoothly,
+    it flips when kappa crosses the colluders' stake share. A sweep
+    makes that flip (and the exact value where it happens) visible
+    before a subnet owner commits to a parameter on testnet.
+
+    Returns {"parameter", "base_mechanism", "rows", "cliff"} where each
+    row carries the swept value plus attacker/honest emission shares,
+    and "cliff" names the adjacent pair with the largest attacker-share
+    change (or None when fewer than two values are given).
+    """
+    if parameter not in SWEEPABLE_PARAMETERS:
+        raise ScenarioError(
+            f"sweep: unknown parameter {parameter!r}. Fix: sweep one of "
+            + ", ".join(SWEEPABLE_PARAMETERS) + ".")
+    if not values:
+        raise ScenarioError(
+            "sweep: no values given. Fix: pass at least two values, "
+            "e.g. --values 0.20,0.30,0.40,0.50,0.60.")
+    for value in values:
+        if not 0.0 < value <= 1.0:
+            raise ScenarioError(
+                f"sweep: value {value} for {parameter} is outside "
+                "(0, 1]. Fix: mechanism knobs are fractions; kappa "
+                "0.50 means clip at the 50% stake quantile.")
+    base = base or MECHANISM_VARIANTS["baseline"]
+    rows = []
+    for value in values:
+        mech = Mechanism(
+            name=f"{base.name}+{parameter}={value}",
+            kappa=value if parameter == "kappa" else base.kappa,
+            diversity_penalty=(value if parameter == "diversity_penalty"
+                               else base.diversity_penalty),
+            support_penalty=(value if parameter == "support_penalty"
+                             else base.support_penalty),
+            similarity_threshold=base.similarity_threshold,
+        )
+        summary = simulate(scenario, mech)["summary"]
+        rows.append({
+            "value": value,
+            "attacker_emission_share": summary["attacker_emission_share"],
+            "honest_emission_share": summary["honest_emission_share"],
+            "lazy_emission_share": summary["lazy_emission_share"],
+            "emission_gini": summary["emission_gini"],
+        })
+    cliff = None
+    for prev, cur in zip(rows, rows[1:]):
+        delta = cur["attacker_emission_share"] \
+            - prev["attacker_emission_share"]
+        if cliff is None or abs(delta) > abs(cliff["delta"]):
+            cliff = {"from_value": prev["value"], "to_value": cur["value"],
+                     "delta": round(delta, 6)}
+    return {"parameter": parameter, "base_mechanism": base.name,
+            "scenario": scenario.name, "seed": scenario.seed,
+            "rows": rows, "cliff": cliff}
